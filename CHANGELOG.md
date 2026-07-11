@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-07-11
+
+### Fixed
+
+- Exclude local environment files from the extension package
+- Include the complete 1.0.0 release notes in the packaged changelog
+
 ## [1.0.0] - 2026-07-11
 
 ### Added
