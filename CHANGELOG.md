@@ -4,10 +4,13 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-07-11
+
 ### Changed
 
 - Replace ESLint and Prettier with Oxlint and Oxfmt
 - Modernize the development scripts and theme build error handling
+- Run the TypeScript theme build script directly with Bun
 
 ## [0.5.0] - 2025-02-27
 

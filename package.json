@@ -1,7 +1,7 @@
 {
   "name": "vscode-theme-aofuji",
   "displayName": "Aofuji Light Theme",
-  "version": "0.5.0",
+  "version": "1.0.0",
   "description": "A clean light theme extended from Aofuji.",
   "categories": [
     "Themes"
@@ -30,22 +30,25 @@
   "publisher": "dsrkafuu",
   "type": "module",
   "scripts": {
-    "dev": "nodemon --watch themes/raw-color-theme.json --watch package.json --watch src --ext json,js scripts/build.js",
-    "compile": "node scripts/build.js",
+    "dev": "nodemon --watch themes/raw-color-theme.json --watch package.json --watch src --ext json,ts --exec bun scripts/build.ts",
+    "compile": "bun scripts/build.ts",
+    "typecheck": "tsc --noEmit",
     "lint": "oxlint .",
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
-    "check": "bun run lint && bun run format:check && bun run compile",
+    "check": "bun run typecheck && bun run lint && bun run format:check && bun run compile",
     "package": "vsce package --no-dependencies",
     "build": "bun run compile && bun run package"
   },
   "devDependencies": {
+    "@types/node": "^26.1.1",
     "@vscode/vsce": "latest",
     "json5": "^2.2.3",
     "nodemon": "^3.1.9",
     "ovsx": "^0.10.1",
     "oxfmt": "latest",
-    "oxlint": "latest"
+    "oxlint": "latest",
+    "typescript": "^7.0.2"
   },
   "contributes": {
     "themes": [

@@ -10,4 +10,5 @@ src/preview.png
 .gitignore
 oxfmt.config.ts
 oxlint.config.ts
+tsconfig.json
 *.lock
