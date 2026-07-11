@@ -9,7 +9,7 @@
 <h4 align="center">A minimal light theme extended from Aofuji.</h4>
 
 <p align="center">
-  <img alt="GitHub release (latest by date)" src="https://img.shields.io/github/v/release/dsrkafuu/vscode-theme-aofuji">&nbsp;<img alt="GitHub" src="https://img.shields.io/github/license/dsrkafuu/vscode-theme-aofuji">
+  <a href="https://marketplace.visualstudio.com/items?itemName=dsrkafuu.vscode-theme-aofuji"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-8aa2d3"></a>&nbsp;<a href="https://github.com/dsrkafuu/vscode-theme-aofuji/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/dsrkafuu/vscode-theme-aofuji"></a>
 </p>
 
 ## Preview
@@ -31,6 +31,17 @@ ext install dsrkafuu.vscode-theme-aofuji
 ```
 
 The theme is recommended to be used with icons from [Material Icon Theme](https://github.com/PKief/vscode-material-icon-theme).
+
+### Recommended Font
+
+The theme is designed to pair well with Microsoft's [Cascadia Code](https://github.com/microsoft/cascadia-code) font family. A font weight of `500` is recommended for balanced readability on the light background:
+
+```json
+{
+  "editor.fontFamily": "'Cascadia Code', 'Cascadia Mono', Consolas, monospace",
+  "editor.fontWeight": "500"
+}
+```
 
 ### Bracket Pair Colorization
 
