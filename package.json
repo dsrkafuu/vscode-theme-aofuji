@@ -1,32 +1,51 @@
 {
   "name": "vscode-theme-aofuji",
   "displayName": "Aofuji Light Theme",
-  "description": "A clean light theme extended from Aofuji.",
   "version": "0.5.0",
+  "description": "A clean light theme extended from Aofuji.",
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "color-theme",
+    "light",
+    "light-theme",
+    "theme",
+    "vscode",
+    "vscode-theme"
+  ],
+  "homepage": "https://github.com/dsrkafuu/vscode-theme-aofuji",
+  "bugs": {
+    "url": "https://github.com/dsrkafuu/vscode-theme-aofuji/issues"
+  },
   "license": "MPL-2.0",
   "author": {
     "name": "DSRKafuU",
     "url": "https://dsrkafuu.net"
   },
-  "publisher": "dsrkafuu",
-  "engines": {
-    "vscode": "^1.31.1"
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dsrkafuu/vscode-theme-aofuji.git"
   },
-  "categories": [
-    "Themes"
-  ],
-  "keywords": [
-    "vscode",
-    "vscode-theme",
-    "theme",
-    "color-theme",
-    "light",
-    "light-theme"
-  ],
-  "icon": "src/icon.png",
-  "galleryBanner": {
-    "color": "#8aa2d3",
-    "theme": "dark"
+  "publisher": "dsrkafuu",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon --watch themes/raw-color-theme.json --watch package.json --watch src --ext json,js scripts/build.js",
+    "compile": "node scripts/build.js",
+    "lint": "oxlint .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "check": "bun run lint && bun run format:check && bun run compile",
+    "package": "vsce package --no-dependencies",
+    "build": "bun run compile && bun run package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "latest",
+    "json5": "^2.2.3",
+    "nodemon": "^3.1.9",
+    "ovsx": "^0.10.1",
+    "oxfmt": "latest",
+    "oxlint": "latest"
   },
   "contributes": {
     "themes": [
@@ -68,27 +87,12 @@
       }
     ]
   },
-  "homepage": "https://github.com/dsrkafuu/vscode-theme-aofuji",
-  "bugs": {
-    "url": "https://github.com/dsrkafuu/vscode-theme-aofuji/issues"
+  "icon": "src/icon.png",
+  "galleryBanner": {
+    "color": "#8aa2d3",
+    "theme": "dark"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/dsrkafuu/vscode-theme-aofuji.git"
-  },
-  "devDependencies": {
-    "eslint": "^8.57.1",
-    "json5": "^2.2.3",
-    "nodemon": "^3.1.9",
-    "npm-run-all": "^4.1.5",
-    "ovsx": "^0.10.1",
-    "prettier": "^3.5.2",
-    "vsce": "^2.15.0"
-  },
-  "scripts": {
-    "dev": "nodemon --watch themes/raw-color-theme.json --watch package.json --watch src --ext json,js scripts/build.js",
-    "compile": "node scripts/build.js",
-    "package": "vsce package",
-    "build": "npm-run-all compile package"
+  "engines": {
+    "vscode": "^1.31.1"
   }
 }

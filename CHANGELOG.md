@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Changed
+
+- Replace ESLint and Prettier with Oxlint and Oxfmt
+- Modernize the development scripts and theme build error handling
+
 ## [0.5.0] - 2025-02-27
 
 ### Changed

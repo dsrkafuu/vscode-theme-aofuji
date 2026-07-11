@@ -4,8 +4,10 @@
 node_modules/**
 scripts/**
 themes/raw-color-theme.json
-.eslintrc.json
+src/colors.css
+src/preview.png
 .gitattributes
 .gitignore
-.prettierrc
+oxfmt.config.ts
+oxlint.config.ts
 *.lock

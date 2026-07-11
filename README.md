@@ -42,13 +42,13 @@ If you have suggestions on how to improve the theme, please also [raise an issue
 
 ## Development
 
-Clone the repository, install deps and start dev server:
+Clone the repository, install dependencies and start the development watcher:
 
 ```bash
 git clone https://github.com/dsrkafuu/vscode-theme-aofuji.git
 cd vscode-theme-aofuji
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Then open the folder with VSCode:
@@ -62,6 +62,12 @@ Open VSX Registry:
 
 ```bash
 npx ovsx publish <file> -p <token>
+```
+
+Before submitting changes, run the lint, format, and theme build checks:
+
+```bash
+bun run check
 ```
 
 ## License

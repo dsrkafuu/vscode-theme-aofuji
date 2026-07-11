@@ -1,6 +1,7 @@
-const fs = require('fs');
-const path = require('path');
-const JSON5 = require('json5');
+import fs from 'node:fs';
+import path from 'node:path';
+
+import JSON5 from 'json5';
 
 const THEMES = JSON5.parse(fs.readFileSync(path.resolve('./package.json'))).contributes.themes;
 const THEME_FOLDER = path.resolve('./themes');
@@ -16,11 +17,12 @@ function removeItalic(tokenColors) {
 }
 
 function genTheme(path, name, settings) {
+  if (!fs.existsSync(RAW_PATH)) {
+    throw new Error(`Theme source not found: ${RAW_PATH}`);
+  }
+
   return new Promise((resolve, reject) => {
     try {
-      if (!fs.existsSync(RAW_PATH)) {
-        return;
-      }
       // read raw
       const rawFile = fs.readFileSync(RAW_PATH, 'utf-8');
       // get first line license
@@ -63,5 +65,6 @@ build()
     console.log('[aofuji] theme built successfully');
   })
   .catch((e) => {
-    console.log('[aofuji]', e);
+    console.error('[aofuji]', e);
+    process.exitCode = 1;
   });
