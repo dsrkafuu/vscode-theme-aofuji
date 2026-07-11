@@ -7,10 +7,13 @@ All notable changes to this project will be documented in this file. The format 
 ### Added
 
 - Add theme-aligned bracket pair colorization and bracket pair guide colors
+- Add semantic highlighting for types, callable symbols, and other language-aware tokens
 
 ### Changed
 
 - Slightly increase the contrast of the editor foreground text
+- Expand foreground color coverage across modern workbench UI surfaces
+- Refine TextMate scopes to preserve neutral variables, parameters, properties, and CSS property names
 
 ## [1.0.0] - 2026-07-11
 

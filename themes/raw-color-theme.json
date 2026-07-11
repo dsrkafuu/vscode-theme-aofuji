@@ -3,11 +3,51 @@
 {
   "name": "Aofuji",
   "type": "light",
+  "semanticHighlighting": true,
+  "semanticTokenColors": {
+    /* symbol types */
+    "namespace": "#6484c5",
+    "type": "#2293e3",
+    "class": "#2293e3",
+    "enum": "#2293e3",
+    "interface": "#2293e3",
+    "struct": "#2293e3",
+    "typeParameter": "#9668c5",
+
+    /* callable symbols */
+    "function": "#2cb300",
+    "method": "#2cb300",
+    "macro": "#2cb300",
+
+    /* values and members */
+    "parameter.declaration": "#9668c5",
+    "enumMember": "#9668c5",
+    "event": "#9668c5",
+    "decorator": "#6484c5",
+    "label": "#ee6565",
+
+    /* lexical tokens supplied by language services */
+    "comment": { "foreground": "#8d9297", "italic": true },
+    "string": "#f97e25",
+    "keyword": "#ee6565",
+    "number": "#9668c5",
+    "regexp": "#6484c5",
+
+    /* standard library symbols */
+    "type.defaultLibrary": "#2293e3",
+    "class.defaultLibrary": "#2293e3",
+    "function.defaultLibrary": "#2cb300",
+    "variable.readonly.defaultLibrary": "#9668c5"
+  },
 
   "colors": {
     /* base */
     "focusBorder": "#8aa2d3cc",
     "foreground": "#3f4551",
+    "disabledForeground": "#3f455180",
+    "descriptionForeground": "#3f4551bf",
+    "errorForeground": "#ee6565",
+    "icon.foreground": "#3f4551bf",
     "selection.background": "#8aa2d333",
 
     /* text */
@@ -48,8 +88,12 @@
     "list.focusBackground": "#8aa2d399",
     "list.focusForeground": "#3f4551",
     "list.hoverBackground": "#8aa2d333",
+    "list.hoverForeground": "#3f4551",
     "list.inactiveSelectionBackground": "#8aa2d333",
     "list.inactiveSelectionForeground": "#3f4551",
+    "list.deemphasizedForeground": "#3f4551bf",
+    "list.errorForeground": "#ee6565",
+    "list.warningForeground": "#f97e25",
     "listFilterWidget.outline": "#8aa2d3cc",
     "listFilterWidget.noMatchesOutline": "#ff9940cc",
     "listFilterWidget.background": "#fffffd",
@@ -62,9 +106,15 @@
     "activityBar.activeBorder": "#8aa2d3",
     "activityBarBadge.background": "#8aa2d3",
     "activityBarBadge.foreground": "#fffffd",
+    "activityBarTop.background": "#f3f3f3",
+    "activityBarTop.foreground": "#8aa2d3",
+    "activityBarTop.inactiveForeground": "#3f4551bf",
+    "activityBarTop.activeBorder": "#8aa2d3",
 
     /* side bar */
     "sideBar.background": "#fafafa",
+    "sideBar.foreground": "#3f4551",
+    "sideBarTitle.foreground": "#3f4551",
     "sideBarSectionHeader.foreground": "#3f4551bf",
     "sideBarSectionHeader.background": "#f3f3f3",
 
@@ -73,7 +123,12 @@
     "editorGroupHeader.noTabsBackground": "#f3f3f3",
     "editorGroupHeader.tabsBackground": "#f3f3f3",
     "tab.border": "#f3f3f3",
+    "tab.activeForeground": "#3f4551",
     "tab.inactiveBackground": "#f3f3f3",
+    "tab.inactiveForeground": "#3f4551bf",
+    "tab.unfocusedActiveForeground": "#3f4551bf",
+    "tab.unfocusedInactiveForeground": "#3f455180",
+    "tab.hoverForeground": "#3f4551",
     "tab.hoverBorder": "#8aa2d3",
 
     /* editor */
@@ -114,6 +169,9 @@
 
     /* editor widget */
     "editorWidget.background": "#fafafa",
+    "editorWidget.foreground": "#3f4551",
+    "editorHoverWidget.background": "#fafafa",
+    "editorHoverWidget.foreground": "#3f4551",
     "editorSuggestWidget.foreground": "#3f4551d8",
     "editorSuggestWidget.selectedBackground": "#8aa2d366",
     "editorSuggestWidget.selectedForeground": "#3f4551d8",
@@ -122,7 +180,22 @@
 
     /* title bar */
     "titleBar.activeBackground": "#f3f3f3",
+    "titleBar.activeForeground": "#3f4551",
     "titleBar.inactiveBackground": "#f3f3f3",
+    "titleBar.inactiveForeground": "#3f4551bf",
+
+    /* menus and command center */
+    "menubar.selectionForeground": "#3f4551",
+    "menubar.selectionBackground": "#8aa2d333",
+    "menu.background": "#fffffd",
+    "menu.foreground": "#3f4551",
+    "menu.selectionBackground": "#8aa2d333",
+    "menu.selectionForeground": "#3f4551",
+    "commandCenter.background": "#fffffd",
+    "commandCenter.foreground": "#3f4551",
+    "commandCenter.activeBackground": "#8aa2d333",
+    "commandCenter.activeForeground": "#3f4551",
+    "commandCenter.inactiveForeground": "#3f4551bf",
 
     /* status bar */
     "statusBar.background": "#f3f3f3",
@@ -135,10 +208,30 @@
     /* terminal */
     "panel.background": "#f3f3f3",
     "panel.border": "#ffffff00",
-    "terminal.background": "#f3f3f3"
+    "panelTitle.activeForeground": "#3f4551",
+    "panelTitle.inactiveForeground": "#3f4551bf",
+    "panelTitle.activeBorder": "#8aa2d3",
+    "panelSectionHeader.foreground": "#3f4551",
+    "terminal.background": "#f3f3f3",
+
+    /* notifications and quick input */
+    "notificationCenterHeader.background": "#f3f3f3",
+    "notificationCenterHeader.foreground": "#3f4551",
+    "notifications.background": "#fafafa",
+    "notifications.foreground": "#3f4551",
+    "notificationLink.foreground": "#8aa2d3",
+    "quickInput.background": "#fafafa",
+    "quickInput.foreground": "#3f4551",
+
+    /* breadcrumbs */
+    "breadcrumb.background": "#fffffd",
+    "breadcrumb.foreground": "#3f4551bf",
+    "breadcrumb.focusForeground": "#3f4551",
+    "breadcrumb.activeSelectionForeground": "#3f4551",
+    "breadcrumbPicker.background": "#fafafa"
   },
   "tokenColors": [
-    /* common (js|jsx) */
+    /* common syntax */
     {
       "name": "comment",
       "scope": ["comment"],
@@ -190,13 +283,8 @@
       "settings": { "foreground": "#2cb300" }
     },
     {
-      "name": "functions params",
-      "scope": ["variable.parameter"],
-      "settings": { "foreground": "#9668c5" }
-    },
-    {
       "name": "types",
-      "scope": ["entity.name.type", "support.type.primitive", "support.class", "support.constant"],
+      "scope": ["entity.name.type", "support.type.primitive", "support.class"],
       "settings": { "foreground": "#2293e3" }
     },
     {
@@ -256,7 +344,7 @@
       "settings": { "foreground": "#7793cc" }
     },
     {
-      "name": "css variable",
+      "name": "css property",
       "scope": [
         "source.css entity.other.attribute-name",
         "source.sass entity.other.attribute-name",
