@@ -32,7 +32,26 @@ ext install dsrkafuu.vscode-theme-aofuji
 
 The theme is recommended to be used with icons from [Material Icon Theme](https://github.com/PKief/vscode-material-icon-theme).
 
-The [default enabled bracket pair colorization feature](https://code.visualstudio.com/updates/v1_67#_bracket-pair-colorization-enabled-by-default) after VSCode 1.67 may makes the theme looks bad. Disable it manually when using the theme is recommended since there is no way to disable it by theme maker currently. Check out [this issue](https://github.com/microsoft/vscode/issues/148859) for more details.
+### Bracket Pair Colorization
+
+The theme supports [bracket pair colorization](https://code.visualstudio.com/docs/editing/editingevolved#_bracket-pair-colorization) and bracket pair guides with colors aligned to its syntax palette. They can be enabled with:
+
+```json
+{
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.guides.highlightActiveBracketPair": true
+}
+```
+
+If you prefer brackets without level-based colors, disable the feature in your VS Code or Cursor settings:
+
+```json
+{
+  "editor.bracketPairColorization.enabled": false,
+  "editor.guides.bracketPairs": false
+}
+```
 
 ## Theme Status
 

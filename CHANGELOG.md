@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Added
+
+- Add theme-aligned bracket pair colorization and bracket pair guide colors
+
+### Changed
+
+- Slightly increase the contrast of the editor foreground text
+
 ## [1.0.0] - 2026-07-11
 
 ### Changed
