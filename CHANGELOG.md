@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-07-11
+
 ### Added
 
 - Add theme-aligned bracket pair colorization and bracket pair guide colors
@@ -14,11 +16,6 @@ All notable changes to this project will be documented in this file. The format 
 - Slightly increase the contrast of the editor foreground text
 - Expand foreground color coverage across modern workbench UI surfaces
 - Refine TextMate scopes to preserve neutral variables, parameters, properties, and CSS property names
-
-## [1.0.0] - 2026-07-11
-
-### Changed
-
 - Replace ESLint and Prettier with Oxlint and Oxfmt
 - Modernize the development scripts and theme build error handling
 - Run the TypeScript theme build script directly with Bun

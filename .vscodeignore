@@ -8,6 +8,7 @@ src/colors.css
 src/preview.png
 .gitattributes
 .gitignore
+.env*
 oxfmt.config.ts
 oxlint.config.ts
 tsconfig.json
