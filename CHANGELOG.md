@@ -4,10 +4,18 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
-### Fixed
+## [1.1.0] - 2026-08-04
+
+### Added
+
+- Add theme coverage for the redesigned Chat and Agents surfaces
+
+### Changed
 
 - Align layered workbench surfaces, borders, and focus states with the VS Code Modern UI
-- Add theme coverage for the redesigned Chat and Agents surfaces
+
+### Fixed
+
 - Keep overlay and Quick Input colors compatible with the public color theme schema
 
 ## [1.0.1] - 2026-07-11

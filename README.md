@@ -9,7 +9,7 @@
 <h4 align="center">A minimal light theme extended from Aofuji.</h4>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=dsrkafuu.vscode-theme-aofuji"><img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-8aa2d3"></a>&nbsp;<a href="https://github.com/dsrkafuu/vscode-theme-aofuji/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/dsrkafuu/vscode-theme-aofuji"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=dsrkafuu.vscode-theme-aofuji"><img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-8aa2d3"></a>&nbsp;<a href="https://github.com/dsrkafuu/vscode-theme-aofuji/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/dsrkafuu/vscode-theme-aofuji"></a>
 </p>
 
 ## Preview
@@ -67,6 +67,8 @@ If you prefer brackets without level-based colors, disable the feature in your V
 
 ## Theme Status
 
+Workbench colors cover both the classic layout and VS Code's Modern UI, including the redesigned Chat and Agents surfaces.
+
 Syntax highlighting has been tested in HTML, JavaScript, CSS and Markdown files, if you encounter problems in other languages, please [raise an issue](https://github.com/dsrkafuu/vscode-theme-aofuji/issues).
 
 If you have suggestions on how to improve the theme, please also [raise an issue](https://github.com/dsrkafuu/vscode-theme-aofuji/issues) or [add a pull request](https://github.com/dsrkafuu/vscode-theme-aofuji/pulls).
@@ -89,16 +91,25 @@ Then open the folder with VSCode:
 
 When opening a file that has a language associated. The languages' configured grammar will tokenize the text and assign 'scopes' to the tokens. To examine these scopes, invoke the `Inspect Editor Tokens and Scopes` command from the Command Palette.
 
-Open VSX Registry:
-
-```bash
-npx ovsx publish <file> -p <token>
-```
-
 Before submitting changes, run the lint, format, and theme build checks:
 
 ```bash
 bun run check
+```
+
+## Release
+
+Build the extension package after updating the version and changelog:
+
+```bash
+bun run build
+```
+
+Publish the generated VSIX to the VS Marketplace and Open VSX Registry:
+
+```bash
+npx vsce publish --packagePath vscode-theme-aofuji-<version>.vsix
+npx ovsx publish vscode-theme-aofuji-<version>.vsix -p <token>
 ```
 
 ## License
