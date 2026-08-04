@@ -38,8 +38,9 @@ The theme is designed to pair well with Microsoft's [Cascadia Code](https://gith
 
 ```json
 {
-  "editor.fontFamily": "'Cascadia Code', 'Cascadia Mono', Consolas, monospace",
-  "editor.fontWeight": "500"
+  "editor.fontFamily": "'Cascadia Code', 'Sarasa Gothic SC', 'Sarasa Gothic JP', monospace",
+  "editor.fontLigatures": true,
+  "editor.fontWeight": 500
 }
 ```
 
@@ -66,7 +67,7 @@ If you prefer brackets without level-based colors, disable the feature in your V
 
 ## Theme Status
 
-The theme is still in beta testing, so the color adjustment of some modules may have imperfections; syntax highlighting has been tested in HTML, JavaScript, CSS and Markdown files, if you encounter problems in other languages, please [raise an issue](https://github.com/dsrkafuu/vscode-theme-aofuji/issues).
+Syntax highlighting has been tested in HTML, JavaScript, CSS and Markdown files, if you encounter problems in other languages, please [raise an issue](https://github.com/dsrkafuu/vscode-theme-aofuji/issues).
 
 If you have suggestions on how to improve the theme, please also [raise an issue](https://github.com/dsrkafuu/vscode-theme-aofuji/issues) or [add a pull request](https://github.com/dsrkafuu/vscode-theme-aofuji/pulls).
 
