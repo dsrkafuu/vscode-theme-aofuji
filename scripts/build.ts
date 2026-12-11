@@ -11,7 +11,6 @@ interface ThemeSettings {
 interface ThemeContribution {
   label: string;
   path: string;
-  settings: ThemeSettings;
 }
 
 interface TokenColor {
@@ -21,9 +20,21 @@ interface TokenColor {
   };
 }
 
+interface SemanticTokenStyle {
+  foreground?: string;
+  fontStyle?: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  strikethrough?: boolean;
+}
+
+type SemanticTokenColor = string | SemanticTokenStyle;
+
 interface ThemeSource {
   name: string;
   colors: Record<string, string>;
+  semanticTokenColors?: Record<string, SemanticTokenColor>;
   tokenColors: TokenColor[];
 }
 
@@ -33,17 +44,69 @@ interface ExtensionManifest {
   };
 }
 
+const THEME_SETTINGS: Record<string, ThemeSettings> = {
+  Aofuji: { color: '#8aa2d3', italic: true },
+  Oranji: { color: '#ff9940', italic: true },
+  'Aofuji (No Italic)': { color: '#8aa2d3', italic: false },
+  'Oranji (No Italic)': { color: '#ff9940', italic: false },
+};
+
+const SEMANTIC_STATUS_PREFIXES = [
+  'inputValidation.',
+  'activityWarningBadge.',
+  'activityErrorBadge.',
+];
+
 const manifest = JSON5.parse(
   fs.readFileSync(path.resolve('package.json'), 'utf8'),
 ) as ExtensionManifest;
 const themeFolder = path.resolve('themes');
 const rawPath = path.join(themeFolder, 'raw-color-theme.json');
 
-function removeItalic(tokenColors: TokenColor[]): void {
+function isSemanticStatusColor(key: string): boolean {
+  return SEMANTIC_STATUS_PREFIXES.some((prefix) => key.startsWith(prefix));
+}
+
+function stripItalicFontStyle(fontStyle: string): string | undefined {
+  const styles = fontStyle.split(/\s+/).filter((style) => style && style !== 'italic');
+  return styles.length > 0 ? styles.join(' ') : undefined;
+}
+
+function removeItalic(
+  tokenColors: TokenColor[],
+  semanticTokenColors?: Record<string, SemanticTokenColor>,
+): void {
   for (const tokenColor of tokenColors) {
     const { settings } = tokenColor;
-    if (settings.fontStyle && !tokenColor.name.includes('italic')) {
+    if (!settings.fontStyle || tokenColor.name.includes('italic')) {
+      continue;
+    }
+    const nextFontStyle = stripItalicFontStyle(settings.fontStyle);
+    if (nextFontStyle) {
+      settings.fontStyle = nextFontStyle;
+    } else {
       delete settings.fontStyle;
+    }
+  }
+
+  if (!semanticTokenColors) {
+    return;
+  }
+
+  for (const style of Object.values(semanticTokenColors)) {
+    if (typeof style === 'string') {
+      continue;
+    }
+    if (style.italic) {
+      delete style.italic;
+    }
+    if (style.fontStyle) {
+      const nextFontStyle = stripItalicFontStyle(style.fontStyle);
+      if (nextFontStyle) {
+        style.fontStyle = nextFontStyle;
+      } else {
+        delete style.fontStyle;
+      }
     }
   }
 }
@@ -56,16 +119,18 @@ function generateTheme(outputPath: string, name: string, settings: ThemeSettings
   data.name = name;
 
   for (const [key, colorHex] of Object.entries(data.colors)) {
+    if (isSemanticStatusColor(key)) {
+      continue;
+    }
     if (colorHex.startsWith('#8aa2d3')) {
       data.colors[key] = colorHex.replace('#8aa2d3', settings.color);
-    }
-    if (settings.color === '#ff9940' && colorHex.startsWith('#ff9940')) {
+    } else if (settings.color === '#ff9940' && colorHex.startsWith('#ff9940')) {
       data.colors[key] = colorHex.replace('#ff9940', '#8aa2d3');
     }
   }
 
   if (!settings.italic) {
-    removeItalic(data.tokenColors);
+    removeItalic(data.tokenColors, data.semanticTokenColors);
   }
 
   fs.writeFileSync(outputPath, `${license}\n${JSON.stringify(data)}`);
@@ -76,7 +141,11 @@ if (!fs.existsSync(rawPath)) {
 }
 
 for (const theme of manifest.contributes.themes) {
-  generateTheme(theme.path, theme.label, theme.settings);
+  const settings = THEME_SETTINGS[theme.label];
+  if (!settings) {
+    throw new Error(`Theme build settings not found for: ${theme.label}`);
+  }
+  generateTheme(theme.path, theme.label, settings);
 }
 
 console.log('[aofuji] theme built successfully');

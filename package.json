@@ -30,7 +30,7 @@
   "publisher": "dsrkafuu",
   "type": "module",
   "scripts": {
-    "dev": "nodemon --watch themes/raw-color-theme.json --watch package.json --watch src --ext json,ts --exec bun scripts/build.ts",
+    "dev": "nodemon --watch themes/raw-color-theme.json --watch package.json --watch scripts --watch src --ext json,ts --exec bun scripts/build.ts",
     "compile": "bun scripts/build.ts",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint .",
@@ -55,38 +55,22 @@
       {
         "label": "Aofuji",
         "uiTheme": "vs",
-        "path": "./themes/aofuji-color-theme.json",
-        "settings": {
-          "color": "#8aa2d3",
-          "italic": true
-        }
+        "path": "./themes/aofuji-color-theme.json"
       },
       {
         "label": "Oranji",
         "uiTheme": "vs",
-        "path": "./themes/oranji-color-theme.json",
-        "settings": {
-          "color": "#ff9940",
-          "italic": true
-        }
+        "path": "./themes/oranji-color-theme.json"
       },
       {
         "label": "Aofuji (No Italic)",
         "uiTheme": "vs",
-        "path": "./themes/aofuji-nl-color-theme.json",
-        "settings": {
-          "color": "#8aa2d3",
-          "italic": false
-        }
+        "path": "./themes/aofuji-nl-color-theme.json"
       },
       {
         "label": "Oranji (No Italic)",
         "uiTheme": "vs",
-        "path": "./themes/oranji-nl-color-theme.json",
-        "settings": {
-          "color": "#ff9940",
-          "italic": false
-        }
+        "path": "./themes/oranji-nl-color-theme.json"
       }
     ]
   },

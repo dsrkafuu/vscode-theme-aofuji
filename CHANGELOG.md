@@ -4,6 +4,21 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Added
+
+- Add Modern UI shell, card border, sash grip, and Modern Tabs theme color coverage
+- Expand Chat, Inline Chat, Agents window, sticky scroll, inlay hint, ghost text, and diff editor theme colors
+- Add `$schema` to the color theme source and generated theme files
+
+### Changed
+
+- Move theme build variant settings from `package.json` into `scripts/build.ts` to keep the extension manifest schema-clean
+
+### Fixed
+
+- Remove italic styling from semantic comment tokens in No Italic variants while preserving bold Markdown styles
+- Fix button hover background and preserve semantic validation/badge colors in Oranji theme variants
+
 ## [1.1.0] - 2026-08-04
 
 ### Added
