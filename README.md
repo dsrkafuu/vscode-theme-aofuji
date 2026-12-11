@@ -9,7 +9,7 @@
 <h4 align="center">A minimal light theme extended from Aofuji.</h4>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=dsrkafuu.vscode-theme-aofuji"><img alt="Version 1.1.0" src="https://img.shields.io/badge/version-1.1.0-8aa2d3"></a>&nbsp;<a href="https://github.com/dsrkafuu/vscode-theme-aofuji/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/dsrkafuu/vscode-theme-aofuji"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=dsrkafuu.vscode-theme-aofuji"><img alt="Version 1.2.0" src="https://img.shields.io/badge/version-1.2.0-8aa2d3"></a>&nbsp;<a href="https://github.com/dsrkafuu/vscode-theme-aofuji/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/dsrkafuu/vscode-theme-aofuji"></a>
 </p>
 
 ## Preview
