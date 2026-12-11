@@ -108,8 +108,8 @@ bun run build
 Publish the generated VSIX to the VS Marketplace and Open VSX Registry:
 
 ```bash
-bunx vsce publish --packagePath vscode-theme-aofuji-<version>.vsix
-bunx ovsx publish vscode-theme-aofuji-<version>.vsix -p <token>
+bunx --bun vsce publish --packagePath vscode-theme-aofuji-<version>.vsix
+bunx --bun ovsx publish vscode-theme-aofuji-<version>.vsix -p <token>
 ```
 
 ## License

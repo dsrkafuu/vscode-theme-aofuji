@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+### Changed
+
+- Upgrade development dependencies to latest versions and switch the build, lint, format, watch, and packaging toolchain to Bun
+
 ## [1.2.0] - 2026-12-11
 
 ### Added

@@ -1,8 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import JSON5 from 'json5';
-
 interface ThemeSettings {
   color: string;
   italic: boolean;
@@ -57,11 +55,10 @@ const SEMANTIC_STATUS_PREFIXES = [
   'activityErrorBadge.',
 ];
 
-const manifest = JSON5.parse(
-  fs.readFileSync(path.resolve('package.json'), 'utf8'),
-) as ExtensionManifest;
+const manifestPath = path.resolve('package.json');
 const themeFolder = path.resolve('themes');
-const rawPath = path.join(themeFolder, 'raw-color-theme.json');
+const rawFileName = 'raw-color-theme.json';
+const rawPath = path.join(themeFolder, rawFileName);
 
 function isSemanticStatusColor(key: string): boolean {
   return SEMANTIC_STATUS_PREFIXES.some((prefix) => key.startsWith(prefix));
@@ -114,7 +111,7 @@ function removeItalic(
 function generateTheme(outputPath: string, name: string, settings: ThemeSettings): void {
   const rawFile = fs.readFileSync(rawPath, 'utf8');
   const license = rawFile.split('\n', 1)[0];
-  const data = JSON5.parse(rawFile) as ThemeSource;
+  const data = Bun.JSON5.parse(rawFile) as ThemeSource;
 
   data.name = name;
 
@@ -136,16 +133,64 @@ function generateTheme(outputPath: string, name: string, settings: ThemeSettings
   fs.writeFileSync(outputPath, `${license}\n${JSON.stringify(data)}`);
 }
 
-if (!fs.existsSync(rawPath)) {
-  throw new Error(`Theme source not found: ${rawPath}`);
-}
-
-for (const theme of manifest.contributes.themes) {
-  const settings = THEME_SETTINGS[theme.label];
-  if (!settings) {
-    throw new Error(`Theme build settings not found for: ${theme.label}`);
+function buildThemes(): void {
+  if (!fs.existsSync(rawPath)) {
+    throw new Error(`Theme source not found: ${rawPath}`);
   }
-  generateTheme(theme.path, theme.label, settings);
+
+  const manifest = Bun.JSON5.parse(fs.readFileSync(manifestPath, 'utf8')) as ExtensionManifest;
+
+  for (const theme of manifest.contributes.themes) {
+    const settings = THEME_SETTINGS[theme.label];
+    if (!settings) {
+      throw new Error(`Theme build settings not found for: ${theme.label}`);
+    }
+    generateTheme(theme.path, theme.label, settings);
+  }
+
+  console.log('[aofuji] theme built successfully');
 }
 
-console.log('[aofuji] theme built successfully');
+function watchThemes(): void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  const scheduleBuild = (): void => {
+    if (timer) {
+      clearTimeout(timer);
+    }
+    timer = setTimeout(() => {
+      try {
+        buildThemes();
+      } catch (error) {
+        console.error('[aofuji] theme build failed:', error);
+      }
+    }, 100);
+  };
+
+  const watchers = [
+    fs.watch(themeFolder, (_event, filename) => {
+      if (filename === rawFileName) {
+        scheduleBuild();
+      }
+    }),
+    fs.watch(manifestPath, scheduleBuild),
+    fs.watch(path.resolve('src'), scheduleBuild),
+  ];
+
+  const closeWatchers = (): void => {
+    for (const watcher of watchers) {
+      watcher.close();
+    }
+    process.exit(0);
+  };
+
+  process.on('SIGINT', closeWatchers);
+  process.on('SIGTERM', closeWatchers);
+  console.log('[aofuji] watching theme sources...');
+}
+
+buildThemes();
+
+if (Bun.argv.includes('--watch')) {
+  watchThemes();
+}
