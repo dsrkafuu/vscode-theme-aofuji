@@ -8,6 +8,10 @@ All notable changes to this project will be documented in this file. The format 
 
 - Upgrade development dependencies to latest versions and switch the build, lint, format, watch, and packaging toolchain to Bun
 
+### Fixed
+
+- Remove deprecated/unsupported Chat color keys and add alpha transparency to `chat.linesAddedForeground` and `chat.linesRemovedForeground` for schema compliance
+
 ## [1.2.0] - 2026-12-11
 
 ### Added
