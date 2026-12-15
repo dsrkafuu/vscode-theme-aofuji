@@ -2,11 +2,23 @@
 
 All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [2.0.0] - 2026-12-15
+
+### Added
+
+- Add Zed theme extension (`zed/`) with `Aofuji` and `Oranji` variants
+- Introduce strongly typed shared palette (`src/palette.ts`) and platform theme generators (`src/vscode.ts`, `src/zed.ts`)
 
 ### Changed
 
+- Reorganize repository into a unified multi-editor structure (`src/`, `vscode/`, `zed/`, `assets/`) with synced `2.0.0` versioning
+- Default comments to non-italic across both VS Code and Zed themes
+- Switch the project and both editor themes to the MIT License
 - Upgrade development dependencies to latest versions and switch the build, lint, format, watch, and packaging toolchain to Bun
+
+### Removed
+
+- Remove separate `Aofuji (No Italic)` and `Oranji (No Italic)` VS Code theme variants in favor of unified `Aofuji` and `Oranji` variants
 
 ### Fixed
 

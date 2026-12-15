@@ -1,0 +1,5 @@
+.DS_Store
+*.vsix
+themes/**
+!themes/aofuji-color-theme.json
+!themes/oranji-color-theme.json

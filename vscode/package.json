@@ -1,0 +1,53 @@
+{
+  "name": "vscode-theme-aofuji",
+  "displayName": "Aofuji Light Theme",
+  "version": "2.0.0",
+  "description": "A clean light theme extended from Aofuji.",
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "color-theme",
+    "light",
+    "light-theme",
+    "theme",
+    "vscode",
+    "vscode-theme"
+  ],
+  "homepage": "https://github.com/dsrkafuu/vscode-theme-aofuji",
+  "bugs": {
+    "url": "https://github.com/dsrkafuu/vscode-theme-aofuji/issues"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "DSRKafuU",
+    "url": "https://dsrkafuu.net"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dsrkafuu/vscode-theme-aofuji.git"
+  },
+  "publisher": "dsrkafuu",
+  "contributes": {
+    "themes": [
+      {
+        "label": "Aofuji",
+        "uiTheme": "vs",
+        "path": "./themes/aofuji-color-theme.json"
+      },
+      {
+        "label": "Oranji",
+        "uiTheme": "vs",
+        "path": "./themes/oranji-color-theme.json"
+      }
+    ]
+  },
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#8aa2d3",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.31.1"
+  }
+}

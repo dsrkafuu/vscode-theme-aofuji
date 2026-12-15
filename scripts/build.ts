@@ -1,196 +1,88 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-interface ThemeSettings {
-  color: string;
-  italic: boolean;
-}
+import project from '../package.json' with { type: 'json' };
+import { generateColorsCss } from '../src/palette.ts';
+import { VSCODE_LICENSE_HEADER, VSCODE_THEMES, createVsCodeTheme } from '../src/vscode.ts';
+import { createZedThemeFamily } from '../src/zed.ts';
 
-interface ThemeContribution {
-  label: string;
-  path: string;
-}
+const rootDir = path.resolve(import.meta.dirname, '..');
+const readmePath = path.join(rootDir, 'README.md');
+const colorsCssPath = path.join(rootDir, 'src', 'colors.css');
+const licensePath = path.join(rootDir, 'LICENSE');
+const vscodeDir = path.join(rootDir, 'vscode');
+const vscodeThemesDir = path.join(vscodeDir, 'themes');
+const zedDir = path.join(rootDir, 'zed');
+const zedOutputPath = path.join(zedDir, 'themes', 'aofuji.json');
 
-interface TokenColor {
-  name: string;
-  settings: {
-    fontStyle?: string;
-  };
-}
-
-interface SemanticTokenStyle {
-  foreground?: string;
-  fontStyle?: string;
-  bold?: boolean;
-  italic?: boolean;
-  underline?: boolean;
-  strikethrough?: boolean;
-}
-
-type SemanticTokenColor = string | SemanticTokenStyle;
-
-interface ThemeSource {
-  name: string;
-  colors: Record<string, string>;
-  semanticTokenColors?: Record<string, SemanticTokenColor>;
-  tokenColors: TokenColor[];
-}
-
-interface ExtensionManifest {
-  contributes: {
-    themes: ThemeContribution[];
-  };
-}
-
-const THEME_SETTINGS: Record<string, ThemeSettings> = {
-  Aofuji: { color: '#8aa2d3', italic: true },
-  Oranji: { color: '#ff9940', italic: true },
-  'Aofuji (No Italic)': { color: '#8aa2d3', italic: false },
-  'Oranji (No Italic)': { color: '#ff9940', italic: false },
-};
-
-const SEMANTIC_STATUS_PREFIXES = [
-  'inputValidation.',
-  'activityWarningBadge.',
-  'activityErrorBadge.',
+const VSCODE_STATIC_FILES: ReadonlyArray<readonly [string, string]> = [
+  [readmePath, path.join(vscodeDir, 'README.md')],
+  [path.join(rootDir, 'CHANGELOG.md'), path.join(vscodeDir, 'CHANGELOG.md')],
+  [licensePath, path.join(vscodeDir, 'LICENSE')],
+  [path.join(rootDir, 'assets', 'icon.png'), path.join(vscodeDir, 'icon.png')],
 ];
 
-const manifestPath = path.resolve('package.json');
-const themeFolder = path.resolve('themes');
-const rawFileName = 'raw-color-theme.json';
-const rawPath = path.join(themeFolder, rawFileName);
-
-function isSemanticStatusColor(key: string): boolean {
-  return SEMANTIC_STATUS_PREFIXES.some((prefix) => key.startsWith(prefix));
-}
-
-function stripItalicFontStyle(fontStyle: string): string | undefined {
-  const styles = fontStyle.split(/\s+/).filter((style) => style && style !== 'italic');
-  return styles.length > 0 ? styles.join(' ') : undefined;
-}
-
-function removeItalic(
-  tokenColors: TokenColor[],
-  semanticTokenColors?: Record<string, SemanticTokenColor>,
-): void {
-  for (const tokenColor of tokenColors) {
-    const { settings } = tokenColor;
-    if (!settings.fontStyle || tokenColor.name.includes('italic')) {
-      continue;
-    }
-    const nextFontStyle = stripItalicFontStyle(settings.fontStyle);
-    if (nextFontStyle) {
-      settings.fontStyle = nextFontStyle;
-    } else {
-      delete settings.fontStyle;
-    }
+function syncVersion(filePath: string, pattern: RegExp, replacement: string): void {
+  const content = fs.readFileSync(filePath, 'utf8');
+  if (!pattern.test(content)) {
+    throw new Error(`Version field not found in ${filePath}`);
   }
-
-  if (!semanticTokenColors) {
-    return;
-  }
-
-  for (const style of Object.values(semanticTokenColors)) {
-    if (typeof style === 'string') {
-      continue;
-    }
-    if (style.italic) {
-      delete style.italic;
-    }
-    if (style.fontStyle) {
-      const nextFontStyle = stripItalicFontStyle(style.fontStyle);
-      if (nextFontStyle) {
-        style.fontStyle = nextFontStyle;
-      } else {
-        delete style.fontStyle;
-      }
-    }
+  const updated = content.replace(pattern, replacement);
+  if (updated !== content) {
+    fs.writeFileSync(filePath, updated);
   }
 }
 
-function generateTheme(outputPath: string, name: string, settings: ThemeSettings): void {
-  const rawFile = fs.readFileSync(rawPath, 'utf8');
-  const license = rawFile.split('\n', 1)[0];
-  const data = Bun.JSON5.parse(rawFile) as ThemeSource;
-
-  data.name = name;
-
-  for (const [key, colorHex] of Object.entries(data.colors)) {
-    if (isSemanticStatusColor(key)) {
-      continue;
-    }
-    if (colorHex.startsWith('#8aa2d3')) {
-      data.colors[key] = colorHex.replace('#8aa2d3', settings.color);
-    } else if (settings.color === '#ff9940' && colorHex.startsWith('#ff9940')) {
-      data.colors[key] = colorHex.replace('#ff9940', '#8aa2d3');
-    }
-  }
-
-  if (!settings.italic) {
-    removeItalic(data.tokenColors, data.semanticTokenColors);
-  }
-
-  fs.writeFileSync(outputPath, `${license}\n${JSON.stringify(data)}`);
+function syncVersions(): void {
+  const { version } = project;
+  syncVersion(
+    path.join(vscodeDir, 'package.json'),
+    /"version":\s*"[^"]*"/,
+    `"version": "${version}"`,
+  );
+  syncVersion(
+    path.join(zedDir, 'extension.toml'),
+    /^version\s*=\s*"[^"]*"/m,
+    `version = "${version}"`,
+  );
+  syncVersion(
+    readmePath,
+    /alt="Version [^"]*" src="https:\/\/img\.shields\.io\/badge\/version-[^"]*"/,
+    `alt="Version ${version}" src="https://img.shields.io/badge/version-${version}-8aa2d3"`,
+  );
 }
 
-function buildThemes(): void {
-  if (!fs.existsSync(rawPath)) {
-    throw new Error(`Theme source not found: ${rawPath}`);
+function buildPaletteCss(): void {
+  fs.writeFileSync(colorsCssPath, generateColorsCss());
+}
+
+function buildVsCodeThemes(): void {
+  fs.mkdirSync(vscodeThemesDir, { recursive: true });
+
+  for (const spec of VSCODE_THEMES) {
+    const theme = createVsCodeTheme(spec);
+    const outputPath = path.join(vscodeThemesDir, spec.fileName);
+    fs.writeFileSync(outputPath, `${VSCODE_LICENSE_HEADER}\n${JSON.stringify(theme)}`);
   }
 
-  const manifest = Bun.JSON5.parse(fs.readFileSync(manifestPath, 'utf8')) as ExtensionManifest;
-
-  for (const theme of manifest.contributes.themes) {
-    const settings = THEME_SETTINGS[theme.label];
-    if (!settings) {
-      throw new Error(`Theme build settings not found for: ${theme.label}`);
-    }
-    generateTheme(theme.path, theme.label, settings);
+  for (const [src, dest] of VSCODE_STATIC_FILES) {
+    fs.copyFileSync(src, dest);
   }
-
-  console.log('[aofuji] theme built successfully');
 }
 
-function watchThemes(): void {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-
-  const scheduleBuild = (): void => {
-    if (timer) {
-      clearTimeout(timer);
-    }
-    timer = setTimeout(() => {
-      try {
-        buildThemes();
-      } catch (error) {
-        console.error('[aofuji] theme build failed:', error);
-      }
-    }, 100);
-  };
-
-  const watchers = [
-    fs.watch(themeFolder, (_event, filename) => {
-      if (filename === rawFileName) {
-        scheduleBuild();
-      }
-    }),
-    fs.watch(manifestPath, scheduleBuild),
-    fs.watch(path.resolve('src'), scheduleBuild),
-  ];
-
-  const closeWatchers = (): void => {
-    for (const watcher of watchers) {
-      watcher.close();
-    }
-    process.exit(0);
-  };
-
-  process.on('SIGINT', closeWatchers);
-  process.on('SIGTERM', closeWatchers);
-  console.log('[aofuji] watching theme sources...');
+function buildZedThemes(): void {
+  const family = createZedThemeFamily();
+  fs.mkdirSync(path.dirname(zedOutputPath), { recursive: true });
+  fs.writeFileSync(zedOutputPath, `${JSON.stringify(family, null, 2)}\n`);
+  fs.copyFileSync(licensePath, path.join(zedDir, 'LICENSE'));
 }
 
-buildThemes();
-
-if (Bun.argv.includes('--watch')) {
-  watchThemes();
+function buildAll(): void {
+  syncVersions();
+  buildPaletteCss();
+  buildVsCodeThemes();
+  buildZedThemes();
+  console.log('[aofuji] palette, VS Code, and Zed themes built successfully');
 }
+
+buildAll();

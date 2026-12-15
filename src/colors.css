@@ -1,4 +1,4 @@
-/* color schemes */
+/* color schemes (generated from src/palette.ts) */
 
 :root {
   --aofuji-0: #8aa2d3;
@@ -29,5 +29,6 @@
   --hl-green: #2cb300;
   --hl-blue: #2293e3;
   --hl-ao: #6484c5;
-  --hl-cyan: #9668c5;
+  --hl-tag: #7793cc;
+  --hl-purple: #9668c5;
 }

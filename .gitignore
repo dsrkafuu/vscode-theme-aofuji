@@ -1,9 +1,13 @@
 node_modules/
 package-lock.json
 *.vsix
+.temp/
 
-themes/*
-!themes/raw-color-theme.json
+vscode/themes/
+vscode/README.md
+vscode/CHANGELOG.md
+vscode/LICENSE
+vscode/icon.png
 
 Thumbs.db
 ehthumbs.db

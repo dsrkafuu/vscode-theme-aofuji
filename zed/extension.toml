@@ -1,0 +1,7 @@
+id = "aofuji-theme"
+name = "Aofuji Light Theme"
+version = "2.0.0"
+schema_version = 1
+authors = ["DSRKafuU"]
+description = "A clean light theme extended from Aofuji."
+repository = "https://github.com/dsrkafuu/vscode-theme-aofuji"

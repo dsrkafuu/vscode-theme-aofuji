@@ -1,24 +1,9 @@
 {
-  "name": "vscode-theme-aofuji",
-  "displayName": "Aofuji Light Theme",
-  "version": "1.2.0",
-  "description": "A clean light theme extended from Aofuji.",
-  "categories": [
-    "Themes"
-  ],
-  "keywords": [
-    "color-theme",
-    "light",
-    "light-theme",
-    "theme",
-    "vscode",
-    "vscode-theme"
-  ],
-  "homepage": "https://github.com/dsrkafuu/vscode-theme-aofuji",
-  "bugs": {
-    "url": "https://github.com/dsrkafuu/vscode-theme-aofuji/issues"
-  },
-  "license": "MPL-2.0",
+  "name": "theme-aofuji",
+  "version": "2.0.0",
+  "private": true,
+  "description": "A clean light theme palette and extensions for VS Code and Zed.",
+  "license": "MIT",
   "author": {
     "name": "DSRKafuU",
     "url": "https://dsrkafuu.net"
@@ -27,17 +12,16 @@
     "type": "git",
     "url": "https://github.com/dsrkafuu/vscode-theme-aofuji.git"
   },
-  "publisher": "dsrkafuu",
   "type": "module",
   "scripts": {
-    "dev": "bun --watch scripts/build.ts --watch",
+    "dev": "bun --watch scripts/build.ts",
     "compile": "bun scripts/build.ts",
     "typecheck": "bun --bun tsc --noEmit",
     "lint": "bun --bun oxlint .",
     "format": "bun --bun oxfmt .",
     "format:check": "bun --bun oxfmt --check .",
     "check": "bun run typecheck && bun run lint && bun run format:check && bun run compile",
-    "package": "bun --bun vsce package --no-dependencies",
+    "package": "bun --cwd vscode --bun vsce package --no-dependencies --out ..",
     "build": "bun run compile && bun run package"
   },
   "devDependencies": {
@@ -47,37 +31,5 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "typescript": "^7.0.2"
-  },
-  "contributes": {
-    "themes": [
-      {
-        "label": "Aofuji",
-        "uiTheme": "vs",
-        "path": "./themes/aofuji-color-theme.json"
-      },
-      {
-        "label": "Oranji",
-        "uiTheme": "vs",
-        "path": "./themes/oranji-color-theme.json"
-      },
-      {
-        "label": "Aofuji (No Italic)",
-        "uiTheme": "vs",
-        "path": "./themes/aofuji-nl-color-theme.json"
-      },
-      {
-        "label": "Oranji (No Italic)",
-        "uiTheme": "vs",
-        "path": "./themes/oranji-nl-color-theme.json"
-      }
-    ]
-  },
-  "icon": "src/icon.png",
-  "galleryBanner": {
-    "color": "#8aa2d3",
-    "theme": "dark"
-  },
-  "engines": {
-    "vscode": "^1.31.1"
   }
 }

@@ -12,7 +12,7 @@
       "name": "Aofuji Dev",
       "type": "extensionHost",
       "request": "launch",
-      "args": ["--extensionDevelopmentPath=${workspaceFolder}"]
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}/vscode"]
     }
   ]
 }
