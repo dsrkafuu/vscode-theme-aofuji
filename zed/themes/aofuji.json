@@ -74,6 +74,12 @@
         "editor.document_highlight.read_background": "#8aa2d32b",
         "editor.document_highlight.write_background": "#8aa2d33d",
         "editor.document_highlight.bracket_background": "#ff994066",
+        "editor.diff_hunk.added.background": "#2cb30024",
+        "editor.diff_hunk.added.hollow_background": "#2cb30014",
+        "editor.diff_hunk.added.hollow_border": "#2cb30066",
+        "editor.diff_hunk.deleted.background": "#ee656524",
+        "editor.diff_hunk.deleted.hollow_background": "#ee656514",
+        "editor.diff_hunk.deleted.hollow_border": "#ee656566",
         "link_text.hover": "#8aa2d3",
         "terminal.background": "#f3f3f3",
         "terminal.foreground": "#3f4551",
@@ -152,6 +158,8 @@
         "version_control.renamed": "#2293e3",
         "version_control.conflict": "#ee6565",
         "version_control.ignored": "#3f455180",
+        "version_control.word_added": "#2cb30024",
+        "version_control.word_deleted": "#ee656524",
         "version_control.conflict_marker.ours": "#2cb30024",
         "version_control.conflict_marker.theirs": "#2293e324",
         "accents": [
@@ -275,6 +283,11 @@
             "font_style": null,
             "font_weight": null
           },
+          "keyword.declaration": {
+            "color": "#6484c5",
+            "font_style": null,
+            "font_weight": null
+          },
           "label": {
             "color": "#ee6565",
             "font_style": null,
@@ -286,7 +299,7 @@
             "font_weight": null
           },
           "link_uri": {
-            "color": "#6484c5",
+            "color": "#2293e3",
             "font_style": null,
             "font_weight": null
           },
@@ -321,6 +334,11 @@
             "font_weight": null
           },
           "property": {
+            "color": "#3f4551d8",
+            "font_style": null,
+            "font_weight": null
+          },
+          "property.json_key": {
             "color": "#6484c5",
             "font_style": null,
             "font_weight": null
@@ -341,7 +359,7 @@
             "font_weight": null
           },
           "punctuation.list_marker": {
-            "color": "#6484c5",
+            "color": "#3f4551bf",
             "font_style": null,
             "font_weight": null
           },
@@ -504,6 +522,12 @@
         "editor.document_highlight.read_background": "#ff99402b",
         "editor.document_highlight.write_background": "#ff99403d",
         "editor.document_highlight.bracket_background": "#8aa2d366",
+        "editor.diff_hunk.added.background": "#2cb30024",
+        "editor.diff_hunk.added.hollow_background": "#2cb30014",
+        "editor.diff_hunk.added.hollow_border": "#2cb30066",
+        "editor.diff_hunk.deleted.background": "#ee656524",
+        "editor.diff_hunk.deleted.hollow_background": "#ee656514",
+        "editor.diff_hunk.deleted.hollow_border": "#ee656566",
         "link_text.hover": "#ff9940",
         "terminal.background": "#f3f3f3",
         "terminal.foreground": "#3f4551",
@@ -582,6 +606,8 @@
         "version_control.renamed": "#2293e3",
         "version_control.conflict": "#ee6565",
         "version_control.ignored": "#3f455180",
+        "version_control.word_added": "#2cb30024",
+        "version_control.word_deleted": "#ee656524",
         "version_control.conflict_marker.ours": "#2cb30024",
         "version_control.conflict_marker.theirs": "#2293e324",
         "accents": [
@@ -705,6 +731,11 @@
             "font_style": null,
             "font_weight": null
           },
+          "keyword.declaration": {
+            "color": "#6484c5",
+            "font_style": null,
+            "font_weight": null
+          },
           "label": {
             "color": "#ee6565",
             "font_style": null,
@@ -716,7 +747,7 @@
             "font_weight": null
           },
           "link_uri": {
-            "color": "#6484c5",
+            "color": "#2293e3",
             "font_style": null,
             "font_weight": null
           },
@@ -751,6 +782,11 @@
             "font_weight": null
           },
           "property": {
+            "color": "#3f4551d8",
+            "font_style": null,
+            "font_weight": null
+          },
+          "property.json_key": {
             "color": "#6484c5",
             "font_style": null,
             "font_weight": null
@@ -771,7 +807,7 @@
             "font_weight": null
           },
           "punctuation.list_marker": {
-            "color": "#6484c5",
+            "color": "#3f4551bf",
             "font_style": null,
             "font_weight": null
           },

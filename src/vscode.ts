@@ -327,6 +327,8 @@ export function createVsCodeTheme(spec: VsCodeThemeSpec): VsCodeThemeDocument {
       'editorBracketPairGuide.activeBackground5': alpha(BRACKET_COLORS[4], '99'),
       'editorBracketPairGuide.activeBackground6': alpha(BRACKET_COLORS[5], '99'),
       'editorUnnecessaryCode.opacity': '#ffffff99',
+      'diffEditor.insertedLineBackground': alpha(syntax.green, '24'),
+      'diffEditor.removedLineBackground': alpha(syntax.red, '24'),
       'diffEditor.insertedTextBackground': alpha(syntax.green, '24'),
       'diffEditor.removedTextBackground': alpha(syntax.red, '24'),
       'multiDiffEditor.headerBackground': shell,
