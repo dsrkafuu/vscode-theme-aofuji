@@ -2,7 +2,7 @@
   "name": "theme-aofuji",
   "version": "2.0.0",
   "private": true,
-  "description": "A clean light theme palette and extensions for VS Code and Zed.",
+  "description": "Aofuji and Oranji light themes for VS Code and Zed.",
   "license": "MIT",
   "author": {
     "name": "DSRKafuU",
@@ -21,8 +21,8 @@
     "format": "bun --bun oxfmt .",
     "format:check": "bun --bun oxfmt --check .",
     "check": "bun run typecheck && bun run lint && bun run format:check && bun run compile",
-    "package": "bun --cwd vscode --bun vsce package --no-dependencies --out ..",
-    "build": "bun run compile && bun run package"
+    "package": "bun run compile && bun --cwd vscode --bun vsce package --no-dependencies --out ..",
+    "build": "bun run package"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
@@ -31,5 +31,6 @@
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "typescript": "^7.0.2"
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }

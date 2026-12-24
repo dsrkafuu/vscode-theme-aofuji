@@ -3,5 +3,5 @@ name = "Aofuji Light Theme"
 version = "2.0.0"
 schema_version = 1
 authors = ["DSRKafuU"]
-description = "A clean light theme extended from Aofuji."
+description = "Two light themes with a warm white editor and blue or orange accents."
 repository = "https://github.com/dsrkafuu/vscode-theme-aofuji"

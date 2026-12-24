@@ -1,81 +1,91 @@
 <h1 align="center">
+  <img src="https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/icon.png" alt="" width="96" />
   <br />
-  <img src="https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/icon.png" alt="logo" width="128" />
-  <br /><br />
   Aofuji Light Theme
-  <br /><br />
 </h1>
 
-<h4 align="center">A minimal light theme extended from Aofuji for VS Code and Zed.</h4>
+<p align="center">
+  Two light themes for VS Code and Zed. Choose <strong>Aofuji</strong> for blue accents or <strong>Oranji</strong> for orange.
+</p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=dsrkafuu.vscode-theme-aofuji"><img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-8aa2d3"></a>&nbsp;<a href="https://github.com/dsrkafuu/vscode-theme-aofuji/blob/main/LICENSE"><img alt="GitHub License" src="https://img.shields.io/github/license/dsrkafuu/vscode-theme-aofuji"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=dsrkafuu.vscode-theme-aofuji"><img alt="Version 2.0.0" src="https://img.shields.io/badge/version-2.0.0-8aa2d3" /></a>
+  <a href="https://github.com/dsrkafuu/vscode-theme-aofuji/blob/main/LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-ff9940" /></a>
 </p>
 
 ## Preview
 
-<p align="center">
-  <img alt="Preview" src="https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/preview.png">
-</p>
+Both variants share a warm white background and the same syntax colors. The accent changes the active line number, selections, and other interface highlights.
 
-## Usage
+**VS Code · Oranji** &nbsp; [View Aofuji](https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/vscode-aofuji.png)
+
+![Oranji in VS Code with the Explorer, TypeScript editor, and integrated terminal](https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/vscode-oranji.png)
+
+**Zed · Aofuji** &nbsp; [View Oranji](https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/zed-oranji.png)
+
+![Aofuji in Zed with the project panel, TypeScript editor, and terminal](https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/zed-aofuji.png)
+
+## Installation
 
 ### VS Code
 
-Install directly in [Aofuji Light Theme - VS Marketplace](https://marketplace.visualstudio.com/items?itemName=dsrkafuu.vscode-theme-aofuji).
+Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=dsrkafuu.vscode-theme-aofuji) or [Open VSX](https://open-vsx.org/extension/dsrkafuu/vscode-theme-aofuji), or run this command in a terminal with the VS Code CLI installed.
 
-Or from [Open VSX Registry](https://open-vsx.org/extension/dsrkafuu/vscode-theme-aofuji).
-
-Or use:
-
-```bash
-ext install dsrkafuu.vscode-theme-aofuji
+```sh
+code --install-extension dsrkafuu.vscode-theme-aofuji
 ```
 
-The theme is recommended to be used with icons from [Material Icon Theme](https://github.com/PKief/vscode-material-icon-theme).
+Run **Preferences: Color Theme** in the Command Palette and select **Aofuji** or **Oranji**.
 
 ### Zed
 
-To install `aofuji-theme` from this repository, run `zed: install dev extension` in the Command Palette and select the `zed/` directory. Open the Theme Selector (`Cmd+K Cmd+T` on macOS) and choose `Aofuji` or `Oranji`.
+1. [Download the repository](https://github.com/dsrkafuu/vscode-theme-aofuji/archive/refs/heads/main.zip) and extract it, or clone it locally.
+2. Run `zed: install dev extension` in the Command Palette and select the `zed/` folder containing `extension.toml`. Keep the folder in place. The theme files are ready to use without a build.
+3. Run `theme selector: toggle` and choose **Aofuji** or **Oranji**.
 
-### Recommended Font
+## Upgrading from 1.x
 
-The theme is designed to pair well with Microsoft's [Cascadia Code](https://github.com/microsoft/cascadia-code) font family. A font weight of `500` is recommended for balanced readability on the light background:
+Version 2 uses upright comments by default. If you selected a **No Italic** theme in VS Code, choose its new name in the theme picker or update `workbench.colorTheme` in your settings.
+
+| Previous theme                   | Version 2 |
+| -------------------------------- | --------- |
+| `Aofuji` or `Aofuji (No Italic)` | `Aofuji`  |
+| `Oranji` or `Oranji (No Italic)` | `Oranji`  |
+
+Update any theme-specific settings that use the old names, such as `[Aofuji (No Italic)]`. To keep the original italic comments, use the [italic comment settings](#italic-comments) below.
+
+## Recommended settings
+
+The previews use [Cascadia Code](https://github.com/microsoft/cascadia-code) at weight 500 and size 13. For matching file icons, install [Material Icon Theme](https://marketplace.visualstudio.com/items?itemName=PKief.material-icon-theme) in VS Code. In Zed, install [Colored Zed Icons Theme](https://zed.dev/extensions/colored-zed-icons-theme) and select `Colored Zed Icons Theme Light`.
+
+Merge the settings you want into your editor's JSON settings. Set the bracket options to `false` to keep brackets the same color at every nesting level.
+
+### VS Code settings
 
 ```json
 {
   "editor.fontFamily": "'Cascadia Code', 'Sarasa Gothic SC', 'Sarasa Gothic JP', monospace",
   "editor.fontLigatures": true,
-  "editor.fontWeight": 500
-}
-```
-
-### Bracket Pair Colorization
-
-The theme supports [bracket pair colorization](https://code.visualstudio.com/docs/editing/editingevolved#_bracket-pair-colorization) and bracket pair guides with colors aligned to its syntax palette. They can be enabled with:
-
-```json
-{
+  "editor.fontWeight": "500",
   "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": true,
   "editor.guides.highlightActiveBracketPair": true
 }
 ```
 
-If you prefer brackets without level-based colors, disable the feature in your VS Code or Cursor settings:
+### Zed settings
 
 ```json
 {
-  "editor.bracketPairColorization.enabled": false,
-  "editor.guides.bracketPairs": false
+  "buffer_font_family": "Cascadia Code",
+  "buffer_font_weight": 500,
+  "colorize_brackets": true
 }
 ```
 
-### Italic Comments
+### Italic comments
 
-Comments are non-italic by default in both VS Code and Zed. If you prefer italic comments, enable them in your editor settings:
-
-- **VS Code** (`settings.json`):
+**VS Code** supports separate rules for TextMate scopes and semantic tokens. Set both so comments stay italic when a language server starts.
 
 ```json
 {
@@ -90,7 +100,7 @@ Comments are non-italic by default in both VS Code and Zed. If you prefer italic
 }
 ```
 
-- **Zed** (`~/.config/zed/settings.json`):
+**Zed** supports [per-theme overrides](https://zed.dev/docs/themes) for both regular and documentation comments.
 
 ```json
 {
@@ -111,62 +121,10 @@ Comments are non-italic by default in both VS Code and Zed. If you prefer italic
 }
 ```
 
-## Theme Status
-
-Workbench colors cover both the classic layout and VS Code's Modern UI, including the redesigned Chat and Agents surfaces.
-
-Syntax highlighting has been tested in HTML, JavaScript, CSS and Markdown files, if you encounter problems in other languages, please [raise an issue](https://github.com/dsrkafuu/vscode-theme-aofuji/issues).
-
-If you have suggestions on how to improve the theme, please also [raise an issue](https://github.com/dsrkafuu/vscode-theme-aofuji/issues) or [add a pull request](https://github.com/dsrkafuu/vscode-theme-aofuji/pulls).
-
-## Project Structure
-
-- `src/palette.ts` — Core Aofuji / Oranji color palette definition (single source of truth, also generates `src/colors.css`)
-- `src/vscode.ts` — VS Code theme generator (`Aofuji` and `Oranji` variants → `vscode/themes/`)
-- `src/zed.ts` — Zed theme generator (`Aofuji` and `Oranji` variants → `zed/themes/aofuji.json`)
-- `vscode/` — Standalone VS Code extension package
-- `zed/` — Standalone Zed theme extension
-- `assets/` — Shared icon and preview assets
-
 ## Development
 
-Clone the repository, install dependencies and start the development watcher:
-
-```bash
-git clone https://github.com/dsrkafuu/vscode-theme-aofuji.git
-cd vscode-theme-aofuji
-bun install
-bun run dev
-```
-
-Then open the folder with VSCode:
-
-- Press `F5` to open a new window with the `vscode/` extension loaded
-- Open `File > Preferences > Color Themes` and pick color themes
-
-When opening a file that has a language associated. The languages' configured grammar will tokenize the text and assign 'scopes' to the tokens. To examine these scopes, invoke the `Inspect Editor Tokens and Scopes` command from the Command Palette.
-
-Before submitting changes, run the lint, format, and theme build checks:
-
-```bash
-bun run check
-```
-
-## Release
-
-Update the version in the root `package.json` and add release notes to `CHANGELOG.md`. The build syncs the version to `vscode/package.json`, `zed/extension.toml`, and the README badge before packaging the VS Code extension.
-
-```bash
-bun run build
-```
-
-Publish the generated VSIX to the VS Marketplace and Open VSX Registry:
-
-```bash
-bunx --bun vsce publish --packagePath vscode-theme-aofuji-<version>.vsix
-bunx --bun ovsx publish vscode-theme-aofuji-<version>.vsix -p <token>
-```
+See the [contributing guide](https://github.com/dsrkafuu/vscode-theme-aofuji/blob/main/CONTRIBUTING.md) for local builds, testing, and releases. To [report a highlighting issue](https://github.com/dsrkafuu/vscode-theme-aofuji/issues), include your editor version, theme, language, and a short example.
 
 ## License
 
-The source code and both editor themes are licensed under the [MIT License](https://github.com/dsrkafuu/vscode-theme-aofuji/blob/main/LICENSE).
+The source code and both editor extensions are available under the [MIT License](https://github.com/dsrkafuu/vscode-theme-aofuji/blob/main/LICENSE).

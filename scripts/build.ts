@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -57,6 +58,16 @@ function buildPaletteCss(): void {
 }
 
 function buildVsCodeThemes(): void {
+  const manifest = JSON.parse(fs.readFileSync(path.join(vscodeDir, 'package.json'), 'utf8'));
+  assert.deepEqual(
+    manifest.contributes.themes,
+    VSCODE_THEMES.map(({ name, fileName }) => ({
+      label: name,
+      uiTheme: 'vs',
+      path: `./themes/${fileName}`,
+    })),
+    'Theme entries in vscode/package.json must match VSCODE_THEMES in src/vscode.ts',
+  );
   fs.mkdirSync(vscodeThemesDir, { recursive: true });
 
   for (const spec of VSCODE_THEMES) {

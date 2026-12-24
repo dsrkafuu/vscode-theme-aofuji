@@ -1,28 +1,29 @@
 # Changelog
 
-All notable changes to this project will be documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+This project follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [2.0.0] - 2026-12-15
+## [2.0.0] - Unreleased
+
+### Breaking changes
+
+- The VS Code themes `Aofuji (No Italic)` and `Oranji (No Italic)` have been removed. Select `Aofuji` or `Oranji` and update any theme-specific settings that reference the old names.
+- Comments are upright by default in both themes. To restore italic comments, follow the [settings guide](https://github.com/dsrkafuu/vscode-theme-aofuji#italic-comments).
 
 ### Added
 
-- Add Zed theme extension (`zed/`) with `Aofuji` and `Oranji` variants
-- Introduce strongly typed shared palette (`src/palette.ts`) and platform theme generators (`src/vscode.ts`, `src/zed.ts`)
+- Both themes are available for Zed in the `aofuji-theme` extension.
+- Zed includes a dedicated light terminal palette, muted inline Git blame, and distinct colors for Git status markers.
 
 ### Changed
 
-- Reorganize repository into a unified multi-editor structure (`src/`, `vscode/`, `zed/`, `assets/`) with synced `2.0.0` versioning
-- Default comments to non-italic across both VS Code and Zed themes
-- Switch the project and both editor themes to the MIT License
-- Upgrade development dependencies to latest versions and switch the build, lint, format, watch, and packaging toolchain to Bun
-
-### Removed
-
-- Remove separate `Aofuji (No Italic)` and `Oranji (No Italic)` VS Code theme variants in favor of unified `Aofuji` and `Oranji` variants
+- Both editors share a palette for syntax highlighting and Git diff backgrounds. Zed distinguishes JSX components from native tags and highlights CSS selectors, JSON keys, and Markdown links.
+- The project and both extensions now use the MIT License.
+- A shared Bun build generates both themes and synchronizes extension versions. CI checks the build and tracked outputs.
 
 ### Fixed
 
-- Remove deprecated/unsupported Chat color keys and add alpha transparency to `chat.linesAddedForeground` and `chat.linesRemovedForeground` for schema compliance
+- VS Code Chat colors use supported keys and translucent line counts.
+- Packaging now rebuilds the themes, metadata, and documentation before creating a VSIX.
 
 ## [1.2.0] - 2026-12-11
 
