@@ -17,9 +17,9 @@
 
 Both variants share a warm white background and the same syntax colors. The accent changes the active line number, selections, and other interface highlights.
 
-**VS Code · Oranji** &nbsp; [View Aofuji](https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/vscode-aofuji.png)
+**VS Code · Aofuji** &nbsp; [View Oranji](https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/vscode-oranji.png)
 
-![Oranji in VS Code with the Explorer, TypeScript editor, and integrated terminal](https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/vscode-oranji.png)
+![Aofuji in VS Code with the Explorer, TypeScript editor, and integrated terminal](https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/vscode-aofuji.png)
 
 **Zed · Aofuji** &nbsp; [View Oranji](https://raw.githubusercontent.com/dsrkafuu/vscode-theme-aofuji/main/assets/zed-oranji.png)
 
